@@ -42,10 +42,10 @@ local timer = nil
 ---@return (fun(battery_status: BatteryStatus): any)?
 ---@return string?
 local function select_job()
-  for method, parser_module in pairs(parsers.parsers) do
-    if parser_module.check() then
-      log.debug('using '..method..' method')
-      return parser_module.get_battery_info_job, method
+  for _, parser in ipairs(parsers.parsers) do
+    if parser.module.check() then
+      log.debug('using ' .. parser.method .. ' method')
+      return parser.module.get_battery_info_job, parser.method
     end
   end
 
